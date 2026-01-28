@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+    .header-section h2 {
+        font-size: 2em;
+        color: #2c3e50;
+    }
+    .add-btn-wrapper form {
+        display: inline;
+    }
+    .property-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+    .property-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .property-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    .property-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        background-color: #ecf0f1;
+    }
+    .property-content {
+        padding: 20px;
+    }
+    .property-content h3 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-size: 1.5em;
+    }
+    .property-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin: 15px 0;
+        font-size: 0.95em;
+    }
+    .property-details p {
+        margin: 5px 0;
+        color: #555;
+    }
+    .property-details strong {
+        color: #2c3e50;
+    }
+    .price {
+        font-size: 1.5em;
+        color: #27ae60;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+    .property-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    .property-actions form {
+        flex: 1;
+    }
+    .property-actions button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.95em;
+        transition: background-color 0.3s ease;
+    }
+    .edit-btn {
+        background-color: #3498db;
+        color: white;
+    }
+    .edit-btn:hover {
+        background-color: #2980b9;
+    }
+    .delete-btn {
+        background-color: #e74c3c;
+        color: white;
+    }
+    .delete-btn:hover {
+        background-color: #c0392b;
+    }
+</style>
+<div class="header-section">
+    <h2>Home Page</h2>
+    <div class="add-btn-wrapper">
+        <form action="add/">
+            <button type="submit" class="btn btn-primary">+ Add Listing</button>
+        </form>
+    </div>
+</div>
+
+<div class="property-grid">
+    {% for property in properties %}
+        <div class="property-card">
+            {% if property.image %}
+                <img src="{{ property.image.url }}" alt="{{ property.title }}" class="property-image">
+            {% else %}
+                <div class="property-image" style="display: flex; align-items: center; justify-content: center; color: #95a5a6;">No Image</div>
+            {% endif %}
+            
+            <div class="property-content">
+                <h3>{{ property.title }}</h3>
+                <p class="price">${{ property.price }}</p>
+                <p>{{ property.description }}</p>
+                
+                <div class="property-details">
+                    <p><strong>Location:</strong> {{ property.location }}</p>
+                    <p><strong>Area:</strong> {{ property.area }} sqft</p>
+                    <p><strong>Bedrooms:</strong> {{ property.bedrooms }}</p>
+                    <p><strong>Bathrooms:</strong> {{ property.bathrooms }}</p>
+                </div>
+                
+                <div class="property-actions">
+                    <form action="edit/{{property.id}}/">
+                        <button type="submit" class="edit-btn">Edit</button>
+                    </form>
+                    <form action="delete/{{property.id}}/" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

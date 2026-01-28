@@ -1,0 +1,12 @@
+created app
+
+add app and rest_framework to installed_apps in settings
+
+make a model named property
+
+In admin.py register the app
+
+
+
+
+
